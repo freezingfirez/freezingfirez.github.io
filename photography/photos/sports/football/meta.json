@@ -1,5 +1,21 @@
 {
-  "DSC06862.jpg": { "featured": true, "order": 1, "caption": "Football action — Greenville, SC" },
-  "DSC06441.jpg": { "featured": true, "caption": "Football celebration — Greenville, SC" },
-  "DSC06041.jpg": { "featured": true, "caption": "Football action — Greenville, SC" }
+  "DSC06862.jpg": {
+    "featured": true,
+    "order": 1,
+    "caption": "Football action — Greenville, SC"
+  },
+  "DSC06441.jpg": {
+    "featured": true,
+    "caption": "Football celebration — Greenville, SC"
+  },
+  "DSC06041.jpg": {
+    "featured": true,
+    "caption": "Football action — Greenville, SC"
+  },
+  "DSC06751.jpg": {
+    "featured": true
+  },
+  "DSC06180.jpg": {
+    "featured": true
+  }
 }

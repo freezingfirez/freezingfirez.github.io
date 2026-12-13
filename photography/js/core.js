@@ -1,11 +1,13 @@
 /* ============================================================
-   NATHAN FISCHER PHOTOGRAPHY — Core JS
-   Shared across every page: nav, data loading, galleries, lightbox.
+   NF PHOTOGRAPHY — Core JS
+   Shared across every page: nav, data loading, photo grids, lightbox.
    ============================================================ */
+
+document.documentElement.classList.add('js');
 
 const NP = {
   data: null,
-  lightbox: { photos: [], index: 0 },
+  lightbox: { photos: [], index: 0, returnFocus: null },
 };
 
 // ============================================================
@@ -14,8 +16,8 @@ const NP = {
 async function loadData() {
   if (NP.data) return NP.data;
   try {
-    const base = getBasePath();
-    const res = await fetch(`${base}data/galleries.json`);
+    const res = await fetch(`${getBasePath()}data/galleries.json`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
     NP.data = await res.json();
     return NP.data;
   } catch (e) {
@@ -26,8 +28,7 @@ async function loadData() {
 
 function getBasePath() {
   // Works on both localhost and a GitHub Pages subdirectory.
-  const scripts = document.querySelectorAll('script[src]');
-  for (const s of scripts) {
+  for (const s of document.querySelectorAll('script[src]')) {
     const m = s.src.match(/(.+\/)js\/core\.js/);
     if (m) return m[1];
   }
@@ -40,12 +41,18 @@ function imageUrl(path) {
   return getBasePath() + path.replace(/^\//, '');
 }
 
-function photoThumbPath(photo) {
-  return photo.thumb || photo.file || '';
+const photoThumbPath = photo => photo.thumb || photo.file || '';
+const photoFilePath = photo => photo.file || photo.thumb || '';
+
+// Photos without a caption in meta.json get a title made from the camera
+// filename ("Dsc03169"). That's noise to a visitor, so treat it as untitled.
+function photoTitle(photo) {
+  const t = (photo.title || '').trim();
+  return /^(dsc|img|dscn|dscf|p)?[\s_-]?\d{3,}$/i.test(t) ? '' : t;
 }
 
-function photoFilePath(photo) {
-  return photo.file || photo.thumb || '';
+function photoAlt(photo) {
+  return photoTitle(photo) || `${photo._catLabel ? photo._catLabel + ' photo' : 'Photo'} by Nathan Fischer`;
 }
 
 // Known sports get a sensible default display order; anything new (a folder
@@ -73,11 +80,21 @@ function allSportsPhotos(data) {
   return out;
 }
 
-function featuredSportsPhotos(data, limit) {
-  const all = allSportsPhotos(data);
-  const featured = all.filter(p => p.featured);
-  const rest = all.filter(p => !p.featured);
-  return [...featured, ...rest].slice(0, limit);
+function wildlifePhotos(data) {
+  return (data.wildlife?.photos || []).map(p => ({ ...p, _cat: 'wildlife', _catLabel: 'Wildlife' }));
+}
+
+// Everything marked "featured" in a meta.json, with categories interleaved
+// (football, cross country, wildlife, football, …) so the mix looks varied.
+function featuredPhotos(data, limit) {
+  const groups = [
+    ...sortedSportCategories(data).map(([slug, cat]) =>
+      (cat.photos || []).filter(p => p.featured).map(p => ({ ...p, _cat: slug, _catLabel: cat.label }))),
+    wildlifePhotos(data).filter(p => p.featured),
+  ];
+  const out = [];
+  for (let i = 0; groups.some(g => g[i]); i++) groups.forEach(g => g[i] && out.push(g[i]));
+  return limit ? out.slice(0, limit) : out;
 }
 
 // ============================================================
@@ -85,37 +102,50 @@ function featuredSportsPhotos(data, limit) {
 // ============================================================
 function initNav() {
   const nav = document.querySelector('.nav');
-  const hamburger = document.querySelector('.nav-hamburger');
-  const mobileMenu = document.querySelector('.nav-mobile');
-  const links = document.querySelectorAll('.nav-links a, .nav-mobile a');
+  const toggle = document.querySelector('.nav-toggle');
+  const menu = document.querySelector('.menu');
 
   const currentPage = window.location.pathname.split('/').pop() || 'index.html';
-  links.forEach(a => {
-    const href = (a.getAttribute('href') || '').split('?')[0];
-    const hrefFile = href.split('/').pop();
-    if (hrefFile === currentPage || (currentPage === '' && hrefFile === 'index.html')) {
+  document.querySelectorAll('.nav-links a, .menu a.menu-link').forEach(a => {
+    const hrefFile = (a.getAttribute('href') || '').split('?')[0].split('/').pop() || 'index.html';
+    if (hrefFile === currentPage) {
       a.classList.add('active');
+      a.setAttribute('aria-current', 'page');
     }
   });
 
-  window.addEventListener('scroll', () => {
-    nav?.classList.toggle('scrolled', window.scrollY > 20);
-  }, { passive: true });
+  const onScroll = () => nav?.classList.toggle('scrolled', window.scrollY > 24);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
-  hamburger?.addEventListener('click', () => {
-    const open = hamburger.classList.toggle('open');
-    hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
-    mobileMenu?.classList.toggle('open');
+  const setMenu = open => {
+    toggle?.classList.toggle('open', open);
+    toggle?.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menu?.classList.toggle('open', open);
     document.body.style.overflow = open ? 'hidden' : '';
+  };
+  toggle?.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+  menu?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && menu?.classList.contains('open')) { setMenu(false); toggle.focus(); }
   });
+  window.matchMedia('(min-width: 901px)').addEventListener('change', e => e.matches && setMenu(false));
+}
 
-  mobileMenu?.querySelectorAll('a').forEach(a => {
-    a.addEventListener('click', () => {
-      hamburger?.classList.remove('open');
-      mobileMenu.classList.remove('open');
-      document.body.style.overflow = '';
+// ============================================================
+// SCROLL REVEAL — elements with class="reveal" fade up as they enter view
+// ============================================================
+function initReveal() {
+  const els = document.querySelectorAll('.reveal:not(.in)');
+  if (!('IntersectionObserver' in window)) { els.forEach(el => el.classList.add('in')); return; }
+  const obs = new IntersectionObserver((entries, o) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('in');
+      o.unobserve(entry.target);
     });
-  });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  els.forEach(el => obs.observe(el));
 }
 
 // ============================================================
@@ -128,23 +158,24 @@ function buildLightbox() {
   lb.className = 'lightbox';
   lb.setAttribute('role', 'dialog');
   lb.setAttribute('aria-modal', 'true');
+  lb.setAttribute('aria-label', 'Photo viewer');
   lb.innerHTML = `
     <div class="lightbox-inner">
       <div class="lightbox-bar">
         <div class="lightbox-title" id="lb-title"></div>
         <div class="lightbox-counter" id="lb-counter"></div>
         <button class="lightbox-close" id="lb-close" aria-label="Close">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
       <div class="lightbox-img-wrap">
         <img class="lightbox-img" id="lb-img" src="" alt="">
       </div>
       <button class="lb-nav lb-prev" id="lb-prev" aria-label="Previous photo">
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
       </button>
       <button class="lb-nav lb-next" id="lb-next" aria-label="Next photo">
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
       </button>
     </div>`;
   document.body.appendChild(lb);
@@ -152,19 +183,34 @@ function buildLightbox() {
   document.getElementById('lb-close').addEventListener('click', closeLightbox);
   document.getElementById('lb-prev').addEventListener('click', () => shiftLightbox(-1));
   document.getElementById('lb-next').addEventListener('click', () => shiftLightbox(1));
-  lb.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });
+  // Clicking the dark area around the photo closes the viewer.
+  lb.addEventListener('click', e => {
+    if (e.target.classList.contains('lightbox-img-wrap') || e.target.classList.contains('lightbox-inner')) closeLightbox();
+  });
   document.addEventListener('keydown', e => {
     if (!lb.classList.contains('open')) return;
     if (e.key === 'Escape') closeLightbox();
     if (e.key === 'ArrowLeft') shiftLightbox(-1);
     if (e.key === 'ArrowRight') shiftLightbox(1);
+    if (e.key === 'Tab') {
+      // Keep keyboard focus inside the viewer while it's open.
+      const focusable = [...lb.querySelectorAll('button')].filter(b => b.offsetParent !== null);
+      const first = focusable[0], last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      else if (!lb.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    }
   });
 
-  let startX = 0;
-  lb.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+  let startX = 0, startY = 0;
+  lb.addEventListener('touchstart', e => {
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+  }, { passive: true });
   lb.addEventListener('touchend', e => {
     const dx = e.changedTouches[0].clientX - startX;
-    if (Math.abs(dx) > 50) shiftLightbox(dx < 0 ? 1 : -1);
+    const dy = e.changedTouches[0].clientY - startY;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) shiftLightbox(dx < 0 ? 1 : -1);
   }, { passive: true });
 }
 
@@ -172,18 +218,24 @@ function openLightbox(photos, index) {
   buildLightbox();
   NP.lightbox.photos = photos;
   NP.lightbox.index = index;
+  NP.lightbox.returnFocus = document.activeElement;
   renderLightbox();
   document.getElementById('lightbox').classList.add('open');
   document.body.style.overflow = 'hidden';
+  document.getElementById('lb-close').focus();
 }
 
 function closeLightbox() {
-  document.getElementById('lightbox')?.classList.remove('open');
+  const lb = document.getElementById('lightbox');
+  if (!lb?.classList.contains('open')) return;
+  lb.classList.remove('open');
   document.body.style.overflow = '';
+  NP.lightbox.returnFocus?.focus?.();
 }
 
 function shiftLightbox(dir) {
   const len = NP.lightbox.photos.length;
+  if (len < 2) return;
   NP.lightbox.index = (NP.lightbox.index + dir + len) % len;
   renderLightbox();
 }
@@ -193,13 +245,28 @@ function renderLightbox() {
   const photo = photos[index];
 
   const img = document.getElementById('lb-img');
+  const wrap = img.parentElement;
   img.style.opacity = '0';
+  wrap.classList.add('loading');
+  img.onload = img.onerror = () => {
+    img.style.opacity = '1';
+    wrap.classList.remove('loading');
+  };
   img.src = imageUrl(photoFilePath(photo));
-  img.alt = photo.title || 'Photo';
-  img.onload = () => { img.style.opacity = '1'; };
+  img.alt = photoAlt(photo);
+  if (img.complete && img.naturalWidth) img.onload();
 
-  document.getElementById('lb-title').textContent = photo.title || '';
-  document.getElementById('lb-counter').textContent = `${index + 1} / ${photos.length}`;
+  // Warm the cache for the neighbours so next/previous feel instant.
+  if (photos.length > 1) {
+    [1, -1].forEach(d => {
+      const n = photos[(index + d + photos.length) % photos.length];
+      new Image().src = imageUrl(photoFilePath(n));
+    });
+  }
+
+  document.getElementById('lb-title').textContent = photoTitle(photo) || photo._catLabel || '';
+  document.getElementById('lb-counter').textContent =
+    `${String(index + 1).padStart(2, '0')} / ${String(photos.length).padStart(2, '0')}`;
 
   const showNav = photos.length > 1;
   document.getElementById('lb-prev').style.display = showNav ? '' : 'none';
@@ -210,56 +277,66 @@ function renderLightbox() {
 // LAZY LOADING
 // ============================================================
 function initLazyLoad() {
-  if (!('IntersectionObserver' in window)) {
-    document.querySelectorAll('img.lazy').forEach(img => {
-      img.src = img.dataset.src;
-      img.classList.add('loaded');
-    });
-    return;
-  }
+  const pending = document.querySelectorAll('img.lazy:not(.loaded):not([src])');
+  const load = img => {
+    img.addEventListener('load', () => img.classList.add('loaded'), { once: true });
+    img.addEventListener('error', () => img.classList.add('loaded'), { once: true });
+    img.src = img.dataset.src;
+  };
+  if (!('IntersectionObserver' in window)) { pending.forEach(load); return; }
   const observer = new IntersectionObserver((entries, obs) => {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
-      const img = entry.target;
-      img.src = img.dataset.src;
-      img.addEventListener('load', () => img.classList.add('loaded'), { once: true });
-      obs.unobserve(img);
+      load(entry.target);
+      obs.unobserve(entry.target);
     });
-  }, { rootMargin: '250px' });
-
-  document.querySelectorAll('img.lazy:not(.loaded)').forEach(img => observer.observe(img));
+  }, { rootMargin: '400px' });
+  pending.forEach(img => observer.observe(img));
 }
 
 // ============================================================
-// PHOTO CARD + GALLERY GRID
+// PHOTO GRID
 // ============================================================
 function createPhotoCard(photo, allPhotos, index) {
   const card = document.createElement('button');
   card.type = 'button';
-  card.className = 'photo-card';
-  card.setAttribute('aria-label', `Open photo: ${photo.title || 'untitled'}`);
-  if (photo.w && photo.h) card.style.setProperty('--ar', `${photo.w} / ${photo.h}`);
+  card.className = 'jitem';
+  card.setAttribute('aria-label', `Open photo ${index + 1}: ${photoAlt(photo)}`);
+  // --ar (width ÷ height) is what lets the grid lay photos out in tidy rows.
+  card.style.setProperty('--ar', photo.w && photo.h ? (photo.w / photo.h).toFixed(4) : '1.5');
+  card.classList.add(photo.w && photo.h && photo.h > photo.w ? 'port' : 'land');
+  if (photo._cat) card.dataset.filter = photo._cat;
 
   const img = document.createElement('img');
-  img.className = 'photo-img lazy';
+  img.className = 'lazy';
   img.dataset.src = imageUrl(photoThumbPath(photo));
-  img.alt = photo.title || 'Sports and wildlife photography';
-  img.loading = 'lazy';
+  img.alt = photoAlt(photo);
   img.decoding = 'async';
+  card.appendChild(img);
 
-  const overlay = document.createElement('div');
-  overlay.className = 'photo-overlay';
   if (photo._catLabel) {
-    overlay.innerHTML = `<span class="photo-tag">${photo._catLabel}</span>`;
+    const tag = document.createElement('span');
+    tag.className = 'jitem-tag';
+    tag.textContent = photo._catLabel;
+    card.appendChild(tag);
   }
 
-  card.append(img, overlay);
-  card.addEventListener('click', () => openLightbox(allPhotos, index));
+  // Open the viewer on just the photos currently visible, so next/previous
+  // never wanders into a category the visitor has filtered out.
+  card.addEventListener('click', () => {
+    const filter = card.closest('.jgrid')?.dataset.activeFilter;
+    if (filter && filter !== 'all') {
+      const visible = allPhotos.filter(p => p._cat === filter);
+      const at = visible.indexOf(photo);
+      if (at !== -1) return openLightbox(visible, at);
+    }
+    openLightbox(allPhotos, index);
+  });
   return card;
 }
 
 /**
- * Renders a masonry-style photo grid into `container`.
+ * Renders a justified-row photo grid into `container` (class="jgrid").
  * `photos` is an array of gallery photo objects (as stored in galleries.json,
  * optionally with _cat / _catLabel added for filtering).
  */
@@ -270,22 +347,16 @@ function renderGallery(container, photos, emptyMessage) {
   if (!photos.length) {
     const empty = document.createElement('div');
     empty.className = 'empty-state';
-    empty.innerHTML = `
-      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-      <h3>More coming soon</h3>
-      <p>${emptyMessage || 'New photos are added regularly — check back soon.'}</p>`;
+    const h = document.createElement('h3');
+    h.textContent = 'More coming soon';
+    const p = document.createElement('p');
+    p.textContent = emptyMessage || 'New photos are added regularly — check back soon.';
+    empty.append(h, p);
     container.appendChild(empty);
     return;
   }
 
-  photos.forEach((photo, i) => {
-    const wrapper = document.createElement('div');
-    wrapper.className = 'masonry-item';
-    if (photo._cat) wrapper.dataset.filter = photo._cat;
-    wrapper.appendChild(createPhotoCard(photo, photos, i));
-    container.appendChild(wrapper);
-  });
-
+  photos.forEach((photo, i) => container.appendChild(createPhotoCard(photo, photos, i)));
   initLazyLoad();
 }
 
@@ -297,39 +368,27 @@ function initFilterTabs(tabsContainer, gridContainer, onChange) {
   tabsContainer.addEventListener('click', e => {
     const btn = e.target.closest('.filter-btn');
     if (!btn) return;
-    tabsContainer.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    const filter = btn.dataset.category;
-    gridContainer?.querySelectorAll('.masonry-item').forEach(item => {
-      const show = filter === 'all' || item.dataset.filter === filter;
-      item.style.display = show ? '' : 'none';
+    tabsContainer.querySelectorAll('.filter-btn').forEach(b => {
+      b.classList.toggle('active', b === btn);
+      b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
     });
+    const filter = btn.dataset.category;
+    if (gridContainer) gridContainer.dataset.activeFilter = filter;
+    gridContainer?.querySelectorAll('.jitem').forEach(item => {
+      item.style.display = filter === 'all' || item.dataset.filter === filter ? '' : 'none';
+    });
+    initLazyLoad();
     onChange?.(filter);
   });
-}
-
-// ============================================================
-// TOAST (used by the booking form)
-// ============================================================
-function showToast(msg) {
-  let container = document.querySelector('.toast-container');
-  if (!container) {
-    container = document.createElement('div');
-    container.className = 'toast-container';
-    document.body.appendChild(container);
-  }
-  const toast = document.createElement('div');
-  toast.className = 'toast';
-  toast.textContent = msg;
-  container.appendChild(toast);
-  setTimeout(() => toast.remove(), 3100);
 }
 
 // ============================================================
 // INIT
 // ============================================================
 document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
   initNav();
+  initReveal();
   buildLightbox();
   initLazyLoad();
 });

@@ -22,7 +22,7 @@
           "thumb": "photos-web/sports/cross-country/DSC03265-thumb.jpg",
           "w": 2000,
           "h": 1334,
-          "featured": false
+          "featured": true
         },
         {
           "id": "cross-country-003",
@@ -76,7 +76,7 @@
           "thumb": "photos-web/sports/cross-country/DSC03605-thumb.jpg",
           "w": 1333,
           "h": 2000,
-          "featured": false
+          "featured": true
         },
         {
           "id": "cross-country-009",
@@ -166,7 +166,7 @@
           "thumb": "photos-web/sports/cross-country/DSC04448-thumb.jpg",
           "w": 1333,
           "h": 2000,
-          "featured": false
+          "featured": true
         },
         {
           "id": "cross-country-019",
@@ -247,7 +247,7 @@
           "thumb": "photos-web/sports/cross-country/DSC05710-thumb.jpg",
           "w": 1333,
           "h": 2000,
-          "featured": false
+          "featured": true
         }
       ]
     },
@@ -256,7 +256,7 @@
       "photos": [
         {
           "id": "football-013",
-          "title": "Football action \u2014 Greenville, SC",
+          "title": "Football action — Greenville, SC",
           "file": "photos-web/sports/football/DSC06862.jpg",
           "thumb": "photos-web/sports/football/DSC06862-thumb.jpg",
           "w": 1080,
@@ -274,7 +274,7 @@
         },
         {
           "id": "football-002",
-          "title": "Football action \u2014 Greenville, SC",
+          "title": "Football action — Greenville, SC",
           "file": "photos-web/sports/football/DSC06041.jpg",
           "thumb": "photos-web/sports/football/DSC06041-thumb.jpg",
           "w": 1620,
@@ -297,7 +297,7 @@
           "thumb": "photos-web/sports/football/DSC06180-thumb.jpg",
           "w": 1620,
           "h": 1080,
-          "featured": false
+          "featured": true
         },
         {
           "id": "football-005",
@@ -319,7 +319,7 @@
         },
         {
           "id": "football-007",
-          "title": "Football celebration \u2014 Greenville, SC",
+          "title": "Football celebration — Greenville, SC",
           "file": "photos-web/sports/football/DSC06441.jpg",
           "thumb": "photos-web/sports/football/DSC06441-thumb.jpg",
           "w": 1620,
@@ -351,7 +351,7 @@
           "thumb": "photos-web/sports/football/DSC06751-thumb.jpg",
           "w": 1080,
           "h": 1620,
-          "featured": false
+          "featured": true
         },
         {
           "id": "football-011",
@@ -420,7 +420,7 @@
         "thumb": "photos-web/wildlife/DSC02212-thumb.jpg",
         "w": 1620,
         "h": 1080,
-        "featured": false
+        "featured": true
       },
       {
         "id": "wildlife-004",
@@ -438,7 +438,7 @@
         "thumb": "photos-web/wildlife/DSC02342-thumb.jpg",
         "w": 1620,
         "h": 1080,
-        "featured": false
+        "featured": true
       },
       {
         "id": "wildlife-006",
@@ -474,7 +474,7 @@
         "thumb": "photos-web/wildlife/DSC_5698-thumb.jpg",
         "w": 1620,
         "h": 1080,
-        "featured": false
+        "featured": true
       },
       {
         "id": "wildlife-010",
@@ -483,7 +483,7 @@
         "thumb": "photos-web/wildlife/DSC_5842-thumb.jpg",
         "w": 1620,
         "h": 1080,
-        "featured": false
+        "featured": true
       },
       {
         "id": "wildlife-011",
@@ -492,7 +492,7 @@
         "thumb": "photos-web/wildlife/DSC_5948-thumb.jpg",
         "w": 1620,
         "h": 1080,
-        "featured": false
+        "featured": true
       }
     ]
   }

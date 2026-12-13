@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://freezingfirez.github.io/sitemap.xml
