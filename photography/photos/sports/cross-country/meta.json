@@ -1,14 +1,155 @@
 {
-  "DSC05710.jpg": {
+  "DSC05715.jpg": {
+    "order": 1,
+    "caption": "Runner facing the sunset",
+    "featured": true
+  },
+  "DSC03992.jpg": {
+    "order": 2,
+    "caption": "Runner in golden light between the pines",
     "featured": true
   },
   "DSC03265.jpg": {
+    "order": 3,
+    "caption": "Lead pack on the track",
     "featured": true
+  },
+  "DSC03517.jpg": {
+    "order": 4,
+    "caption": "Side by side in the final stretch"
+  },
+  "DSC05709.jpg": {
+    "order": 5,
+    "caption": "Runner silhouetted at sunset"
+  },
+  "DSC02982.jpg": {
+    "order": 6,
+    "caption": "Digging in near the finish"
+  },
+  "DSC03375.jpg": {
+    "order": 7,
+    "caption": "Shoulder to shoulder in the shade"
+  },
+  "DSC05401.jpg": {
+    "order": 8,
+    "caption": "Smiling through the last lap"
+  },
+  "DSC00437.jpg": {
+    "order": 9,
+    "caption": "Runner in the woods"
+  },
+  "DSC00315.jpg": {
+    "order": 10,
+    "caption": "The pack off the start line"
+  },
+  "DSC03149.jpg": {
+    "order": 11,
+    "caption": "Three teammates walking the track"
+  },
+  "DSC05540.jpg": {
+    "order": 12,
+    "caption": "Full stride on the track"
+  },
+  "DSC03554.jpg": {
+    "order": 13,
+    "caption": "Morning light on the trail"
+  },
+  "DSC04736.jpg": {
+    "order": 14,
+    "caption": "Three teammates running together"
+  },
+  "DSC00914.jpg": {
+    "order": 15,
+    "caption": "Spectators silhouetted on the bleachers"
+  },
+  "DSC04364.jpg": {
+    "order": 16,
+    "caption": "Kicking for the finish"
+  },
+  "DSC00724.jpg": {
+    "order": 17,
+    "caption": "Teammates stride for stride"
+  },
+  "DSC03086.jpg": {
+    "order": 18,
+    "caption": "Runner at golden hour"
+  },
+  "DSC03169.jpg": {
+    "hidden": true
+  },
+  "DSC03270.jpg": {
+    "hidden": true
+  },
+  "DSC03306.jpg": {
+    "hidden": true
+  },
+  "DSC03334.jpg": {
+    "hidden": true
+  },
+  "DSC03439.jpg": {
+    "hidden": true
+  },
+  "DSC03566.jpg": {
+    "hidden": true
   },
   "DSC03605.jpg": {
-    "featured": true
+    "hidden": true
+  },
+  "DSC03730.jpg": {
+    "hidden": true
+  },
+  "DSC03772.jpg": {
+    "hidden": true
+  },
+  "DSC03920.jpg": {
+    "hidden": true
+  },
+  "DSC04005.jpg": {
+    "hidden": true
+  },
+  "DSC04017.jpg": {
+    "hidden": true
+  },
+  "DSC04107.jpg": {
+    "hidden": true
+  },
+  "DSC04206.jpg": {
+    "hidden": true
+  },
+  "DSC04283.jpg": {
+    "hidden": true
+  },
+  "DSC04370.jpg": {
+    "hidden": true
   },
   "DSC04448.jpg": {
-    "featured": true
+    "hidden": true
+  },
+  "DSC04524.jpg": {
+    "hidden": true
+  },
+  "DSC04628.jpg": {
+    "hidden": true
+  },
+  "DSC04680.jpg": {
+    "hidden": true
+  },
+  "DSC04745.jpg": {
+    "hidden": true
+  },
+  "DSC04963.jpg": {
+    "hidden": true
+  },
+  "DSC05131.jpg": {
+    "hidden": true
+  },
+  "DSC05297.jpg": {
+    "hidden": true
+  },
+  "DSC05378.jpg": {
+    "hidden": true
+  },
+  "DSC05710.jpg": {
+    "hidden": true
   }
 }

@@ -1,21 +1,188 @@
 {
-  "DSC06862.jpg": {
-    "featured": true,
+  "DSC07434.jpg": {
     "order": 1,
-    "caption": "Football action — Greenville, SC"
+    "caption": "Gang tackle under the lights",
+    "featured": true
   },
-  "DSC06441.jpg": {
-    "featured": true,
-    "caption": "Football celebration — Greenville, SC"
+  "DSC01400.jpg": {
+    "order": 2,
+    "caption": "Running back breaking into open field",
+    "featured": true
   },
-  "DSC06041.jpg": {
-    "featured": true,
-    "caption": "Football action — Greenville, SC"
+  "DSC07937.jpg": {
+    "order": 3,
+    "caption": "Player portrait through the facemask",
+    "featured": true
+  },
+  "DSC02003.jpg": {
+    "order": 4,
+    "caption": "Fighting through a tackle",
+    "featured": true
+  },
+  "DSC08110.jpg": {
+    "order": 5,
+    "caption": "Mid-air touchdown celebration"
+  },
+  "DSC07391.jpg": {
+    "order": 6,
+    "caption": "Referee signalling, black and white"
+  },
+  "DSC07247.jpg": {
+    "order": 7,
+    "caption": "Quarterback throwing under pressure"
+  },
+  "DSC08173.jpg": {
+    "order": 8,
+    "caption": "Sideline portrait, black and white"
+  },
+  "DSC_9528.jpg": {
+    "order": 9,
+    "caption": "Quarterback set to throw"
+  },
+  "DSC07202.jpg": {
+    "order": 10,
+    "caption": "At the line of scrimmage"
+  },
+  "DSC06470.jpg": {
+    "order": 11,
+    "caption": "Arms up after a big play"
+  },
+  "DSC06461.jpg": {
+    "order": 12,
+    "caption": "Helmet profile, black and white"
+  },
+  "DSC07245.jpg": {
+    "order": 13,
+    "caption": "Quarterback on the run"
   },
   "DSC06751.jpg": {
-    "featured": true
+    "order": 14,
+    "caption": "Leaping celebration"
+  },
+  "DSC08056.jpg": {
+    "order": 15,
+    "caption": "Lineman driving through a block"
+  },
+  "DSC07968.jpg": {
+    "order": 16,
+    "caption": "Warmups under the stadium lights"
+  },
+  "DSC09956.jpg": {
+    "order": 17,
+    "caption": "Open-field collision"
+  },
+  "DSC06302.jpg": {
+    "order": 18,
+    "caption": "Securing the catch"
+  },
+  "DSC00028.jpg": {
+    "order": 19,
+    "caption": "Reaching for the ball carrier"
+  },
+  "DSC06444.jpg": {
+    "order": 20,
+    "caption": "Defense pointing the way after a stop"
+  },
+  "DSC07795.jpg": {
+    "order": 21,
+    "caption": "Player walking out of the dark"
+  },
+  "DSC06355.jpg": {
+    "order": 22,
+    "caption": "Face to face before the snap"
+  },
+  "DSC06481.jpg": {
+    "order": 23,
+    "caption": "Cheerleaders running the flags"
+  },
+  "DSC07701.jpg": {
+    "order": 24,
+    "caption": "Player profile against a black sky"
+  },
+  "DSC02914.jpg": {
+    "order": 25,
+    "caption": "Helmet close-up, black and white"
+  },
+  "DSC08533.jpg": {
+    "order": 26,
+    "caption": "Light trails on the sideline"
+  },
+  "DSC_8090.jpg": {
+    "order": 27,
+    "caption": "Celebrating with a teammate"
+  },
+  "DSC00974.jpg": {
+    "order": 28,
+    "caption": "Quarterback warming up at dusk"
+  },
+  "DSC01542.jpg": {
+    "order": 29,
+    "caption": "Going up for the catch"
+  },
+  "DSC08854.jpg": {
+    "order": 30,
+    "caption": "Dropping back to pass"
+  },
+  "DSC09263.jpg": {
+    "order": 31,
+    "caption": "Long snapper in warmups"
+  },
+  "DSC_9525.jpg": {
+    "order": 32,
+    "caption": "Offensive line posing by the scoreboard"
+  },
+  "DSC06666.jpg": {
+    "order": 33,
+    "caption": "Kickoff"
+  },
+  "DSC06644.jpg": {
+    "order": 34,
+    "caption": "Crossing the goal line"
+  },
+  "DSC07036.jpg": {
+    "order": 35,
+    "caption": "Player portrait under the lights"
+  },
+  "DSC05915.jpg": {
+    "hidden": true
+  },
+  "DSC06041.jpg": {
+    "hidden": true
+  },
+  "DSC06051.jpg": {
+    "hidden": true
   },
   "DSC06180.jpg": {
-    "featured": true
+    "hidden": true
+  },
+  "DSC06240.jpg": {
+    "hidden": true
+  },
+  "DSC06357.jpg": {
+    "hidden": true
+  },
+  "DSC06441.jpg": {
+    "hidden": true
+  },
+  "DSC06621.jpg": {
+    "hidden": true
+  },
+  "DSC06681.jpg": {
+    "hidden": true
+  },
+  "DSC06756.jpg": {
+    "hidden": true
+  },
+  "DSC06760.jpg": {
+    "hidden": true
+  },
+  "DSC06862.jpg": {
+    "hidden": true
+  },
+  "DSC06910.jpg": {
+    "hidden": true
+  },
+  "DSC07035.jpg": {
+    "hidden": true
   }
 }

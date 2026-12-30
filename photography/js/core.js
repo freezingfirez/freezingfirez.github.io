@@ -58,7 +58,7 @@ function photoAlt(photo) {
 // Known sports get a sensible default display order; anything new (a folder
 // you create yourself, e.g. "basketball") just falls in after them, sorted
 // alphabetically — no code change required for it to appear correctly.
-const SPORT_PRIORITY = ['football', 'basketball', 'cross-country', 'track', 'baseball', 'soccer', 'wrestling', 'volleyball', 'lacrosse', 'tennis', 'golf'];
+const SPORT_PRIORITY = ['football', 'basketball', 'cross-country', 'track', 'baseball', 'soccer', 'wrestling', 'volleyball', 'lacrosse', 'tennis', 'golf', 'dirt-track'];
 
 function sortedSportCategories(data) {
   return Object.entries(data.sports || {}).sort((a, b) => {

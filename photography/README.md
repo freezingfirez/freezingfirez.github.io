@@ -29,6 +29,9 @@ compressed web-sized copy and a thumbnail for each one, and rewrites
 the photos automatically. **You never touch HTML, CSS, or JS to add a
 photo.**
 
+Colors are converted to sRGB automatically, so Lightroom exports in
+Display P3 look right in every browser.
+
 Your original full-resolution files are never modified, renamed, or
 deleted — the script only reads them and writes optimized copies into
 `photography/photos-web/`.
@@ -76,13 +79,10 @@ Run the sync script again after editing `meta.json`.
 
 ### Changing the homepage hero photo
 
-By default the hero is the first `featured: true` photo found (football
-is checked first). To force a specific photo, add a `meta.json` directly
-in `photography/photos/`:
-
-```json
-{ "hero": "sports/football/DSC06862.jpg" }
-```
+The homepage slideshow is the `HERO_SLIDES` list at the bottom of
+`photography/index.html`. Each slide has a `land` photo (wide screens) and
+a `port` photo (phones). If you change the first slide, also update the
+`<picture>` and the two `preload` lines near the top of that file.
 
 ---
 

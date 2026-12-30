@@ -1,0 +1,40 @@
+{
+  "DSC_3590.jpg": {
+    "order": 1,
+    "caption": "Late model at speed",
+    "featured": true
+  },
+  "DSC_3599.jpg": {
+    "order": 2,
+    "caption": "Panning shot, black and white",
+    "featured": true
+  },
+  "DSC_3720.jpg": {
+    "order": 3,
+    "caption": "Blue late model on the front stretch"
+  },
+  "DSC_3576.jpg": {
+    "order": 4,
+    "caption": "Sliding through the turn"
+  },
+  "DSC_3411.jpg": {
+    "order": 5,
+    "caption": "Throwing dirt out of the corner"
+  },
+  "DSC_3201.jpg": {
+    "order": 6,
+    "caption": "Before the race, black and white"
+  },
+  "DSC_3187.jpg": {
+    "order": 7,
+    "caption": "Driver strapped in"
+  },
+  "DSC_3367.jpg": {
+    "order": 8,
+    "caption": "Lined up in the pits"
+  },
+  "DSC_3628.jpg": {
+    "order": 9,
+    "caption": "On the high line"
+  }
+}

@@ -25,10 +25,11 @@ See photography/README.md for the full guide.
 Requires Pillow (already installed on this Mac): pip3 install Pillow
 """
 
+import io
 import json
 from pathlib import Path
 
-from PIL import Image, ImageOps
+from PIL import Image, ImageCms, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent          # .../photography
 PHOTOS = ROOT / "photos"
@@ -67,6 +68,20 @@ def humanize(stem: str) -> str:
     return stem.replace("-", " ").replace("_", " ").strip().title()
 
 
+def to_srgb(img):
+    """Convert to sRGB. Lightroom exports are often Display P3, and saving
+    those without their profile makes the colors look dull in browsers."""
+    icc = img.info.get("icc_profile")
+    if icc:
+        try:
+            return ImageCms.profileToProfile(
+                img, ImageCms.ImageCmsProfile(io.BytesIO(icc)),
+                ImageCms.createProfile("sRGB"), outputMode="RGB")
+        except ImageCms.PyCMSError as e:
+            print(f"  ! Could not convert colors, using the photo as-is: {e}")
+    return img if img.mode in ("RGB", "L") else img.convert("RGB")
+
+
 def ensure_derivative(src: Path, dest: Path, max_dim: int, quality: int):
     """Write a resized/compressed copy of src to dest if missing or stale."""
     if dest.exists() and dest.stat().st_mtime >= src.stat().st_mtime:
@@ -75,8 +90,8 @@ def ensure_derivative(src: Path, dest: Path, max_dim: int, quality: int):
     dest.parent.mkdir(parents=True, exist_ok=True)
     with Image.open(src) as img:
         img = ImageOps.exif_transpose(img)
-        if img.mode not in ("RGB", "L"):
-            img = img.convert("RGB")
+        img = to_srgb(img)
+        img.info.pop("icc_profile", None)
         img.thumbnail((max_dim, max_dim), Image.LANCZOS)
         img.save(dest, "JPEG", quality=quality, optimize=True, progressive=True)
         return img.size

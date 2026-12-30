@@ -1,17 +1,128 @@
 {
-  "DSC_5698.jpg": {
+  "DSC_5262.jpg": {
+    "order": 1,
+    "caption": "Squirrel monkey",
+    "featured": true
+  },
+  "DSC_5700.jpg": {
+    "order": 2,
+    "caption": "Hawk on a branch",
     "featured": true
   },
   "DSC02342.jpg": {
+    "order": 3,
+    "caption": "Mallard stretching its wings",
     "featured": true
   },
-  "DSC_5842.jpg": {
+  "DSC07377.jpg": {
+    "order": 4,
+    "caption": "White-tailed deer at sunset",
     "featured": true
   },
-  "DSC02212.jpg": {
+  "DSC_5833.jpg": {
+    "order": 5,
+    "caption": "Great blue heron",
     "featured": true
+  },
+  "DSC02175.jpg": {
+    "order": 6,
+    "caption": "Blue dasher dragonfly"
+  },
+  "DSC_5233.jpg": {
+    "order": 7,
+    "caption": "Squirrel monkey looking up"
+  },
+  "DSC02518.jpg": {
+    "order": 8,
+    "caption": "Northern cardinal"
+  },
+  "DSC02381.jpg": {
+    "order": 9,
+    "caption": "Mallard hen drying off"
+  },
+  "DSC_5536.jpg": {
+    "order": 10,
+    "caption": "Kiskadee"
   },
   "DSC_5948.jpg": {
-    "featured": true
+    "order": 11,
+    "caption": "Gray squirrel"
+  },
+  "DSC_2331.jpg": {
+    "order": 12,
+    "caption": "Fledgling at night"
+  },
+  "DSC_5250.jpg": {
+    "order": 13,
+    "caption": "Squirrel monkey reaching out"
+  },
+  "DSC02576.jpg": {
+    "order": 14,
+    "caption": "Downy woodpecker"
+  },
+  "DSC07375.jpg": {
+    "order": 15,
+    "caption": "Deer in silhouette"
+  },
+  "DSC08307.jpg": {
+    "order": 16,
+    "caption": "Warbler in the leaves"
+  },
+  "DSC_5914.jpg": {
+    "order": 17,
+    "caption": "Great blue heron fishing"
+  },
+  "DSC02226.jpg": {
+    "order": 18,
+    "caption": "Bumblebee on a yellow flower"
+  },
+  "DSC02345.jpg": {
+    "order": 19,
+    "caption": "Mallard, wings wide"
+  },
+  "DSC02212.jpg": {
+    "order": 20,
+    "caption": "Green treefrog"
+  },
+  "DSC_5247.jpg": {
+    "order": 21,
+    "caption": "Squirrel monkey on the move"
+  },
+  "DSC08385.jpg": {
+    "order": 22,
+    "caption": "Phoebe on a fence"
+  },
+  "DSC_5789.jpg": {
+    "order": 23,
+    "caption": "Dragonfly at rest"
+  },
+  "DSC08304.jpg": {
+    "order": 24,
+    "caption": "Joro spider in its web"
+  },
+  "DSC02500.jpg": {
+    "order": 25,
+    "caption": "Cottontail rabbit"
+  },
+  "DSC01687.jpg": {
+    "hidden": true
+  },
+  "DSC02187.jpg": {
+    "hidden": true
+  },
+  "DSC02244.jpg": {
+    "hidden": true
+  },
+  "DSC_5213.jpg": {
+    "hidden": true
+  },
+  "DSC_5225.jpg": {
+    "hidden": true
+  },
+  "DSC_5698.jpg": {
+    "hidden": true
+  },
+  "DSC_5842.jpg": {
+    "hidden": true
   }
 }

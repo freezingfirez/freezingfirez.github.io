@@ -1,0 +1,41 @@
+{
+  "DSC06554.jpg": {
+    "order": 1,
+    "caption": "Arm raised under the spotlight",
+    "featured": true
+  },
+  "DSC06438.jpg": {
+    "order": 2,
+    "caption": "Running out through the smoke",
+    "featured": true
+  },
+  "DSC06546.jpg": {
+    "order": 3,
+    "caption": "Tie-up at center mat",
+    "featured": true
+  },
+  "DSC06444.jpg": {
+    "order": 4,
+    "caption": "Hand fighting in red and blue light"
+  },
+  "DSC06505.jpg": {
+    "order": 5,
+    "caption": "Winner announced in the spotlight"
+  },
+  "DSC06456.jpg": {
+    "order": 6,
+    "caption": "Victory under a single light"
+  },
+  "DSC06443.jpg": {
+    "order": 7,
+    "caption": "Locked up on the mat"
+  },
+  "DSC06431.jpg": {
+    "order": 8,
+    "caption": "Entrance through blue smoke"
+  },
+  "DSC06562.jpg": {
+    "order": 9,
+    "caption": "Match under the spotlight"
+  }
+}
